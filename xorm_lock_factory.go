@@ -2,6 +2,7 @@ package xorm_locks
 
 import (
 	"database/sql"
+	"fmt"
 	sqldb_storage "github.com/storage-lock/go-sqldb-storage"
 	"github.com/storage-lock/go-storage"
 	storage_lock_factory "github.com/storage-lock/go-storage-lock-factory"
@@ -14,6 +15,10 @@ type XormLockFactory struct {
 }
 
 func NewXormLockFactory(engine *xorm.Engine) (*XormLockFactory, error) {
+	if engine == nil {
+		return nil, fmt.Errorf("engine can not nil")
+	}
+
 	connectionManager := NewXormConnectionManager(engine)
 
 	storage, err := CreateStorageForXorm(engine, connectionManager)
