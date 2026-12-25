@@ -53,6 +53,10 @@ func CreateStorageForXorm(engine *xorm.Engine, connectionManager storage.Connect
 
 // CreateStorageForXormWithOptions 同 CreateStorageForXorm，可透传 Storage 可选参数。
 func CreateStorageForXormWithOptions(ctx context.Context, engine *xorm.Engine, connectionManager storage.ConnectionManager[*sql.DB], storageOptions *sqldb_storage.SqlDbStorageOptions) (storage.Storage, error) {
+	// 导出入口：调用方可能直接传 nil（本函数会用 db.Name()/db.DB 等字段，nil 时 panic）
+	if engine == nil {
+		return nil, fmt.Errorf("engine can not nil")
+	}
 
 	// 先尝试根据驱动名称创建
 	s, err := sqldb_storage.NewStorageByDriverNameWithOptions(ctx, engine.DriverName(), connectionManager, storageOptions)
