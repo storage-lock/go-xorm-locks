@@ -1,6 +1,7 @@
 # Changelog
 
-## Unreleased
+## v0.1.5
+_发布日期：2027-01-01_
 
 - fix: `XormConnectionManager.Take` 在 `xorm.Engine` 为 nil 时会 panic，改为返回错误；补充 Return/Shutdown 的借用语义注释。
 - test: 新增 `connection_manager_contract_test.go`（共享池句柄同一性、Return/Shutdown 后池仍可用、nil 引擎报错）。
